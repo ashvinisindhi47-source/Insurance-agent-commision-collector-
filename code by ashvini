@@ -1,0 +1,174 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+using namespace std;
+
+class Agent
+{
+protected:
+    int agentId;
+    string agentName;
+    float premium;
+    string policyType;
+
+public:
+    static const int MIN_COMMISSION = 500;
+
+    Agent(int id, string name, float prem, string ptype)
+    {
+        agentId = id;
+        agentName = name;
+        premium = prem;
+        policyType = ptype;
+    }
+
+    virtual float commission() = 0;
+
+    virtual float renewalCommission() = 0;
+
+    void report()
+    {
+        cout << "\nAgent ID : " << agentId;
+        cout << "\nAgent Name : " << agentName;
+    }
+
+    void report(bool detailed)
+    {
+        if(detailed)
+        {
+            cout << "\nAgent ID : " << agentId;
+            cout << "\nAgent Name : " << agentName;
+            cout << "\nPolicy Type : " << policyType;
+            cout << "\nPremium : Rs." << premium;
+        }
+    }
+
+    virtual ~Agent() {}
+};
+
+class LifeAgent : public Agent
+{
+public:
+    LifeAgent(int id, string name, float prem)
+        : Agent(id, name, prem, "Life")
+    {}
+
+    float commission()
+    {
+        float c = premium * 0.25;
+        return (c < MIN_COMMISSION) ? MIN_COMMISSION : c;
+    }
+
+    float renewalCommission()
+    {
+        return premium * 0.05;
+    }
+};
+
+class GeneralAgent : public Agent
+{
+public:
+    GeneralAgent(int id, string name, float prem)
+        : Agent(id, name, prem, "General")
+    {}
+
+    float commission()
+    {
+        float c = premium * 0.15;
+        return (c < MIN_COMMISSION) ? MIN_COMMISSION : c;
+    }
+
+    float renewalCommission()
+    {
+        return premium * 0.03;
+    }
+};
+
+class HealthAgent : public Agent
+{
+public:
+    HealthAgent(int id, string name, float prem)
+        : Agent(id, name, prem, "Health")
+    {}
+
+    float commission()
+    {
+        float c = premium * 0.20;
+        return (c < MIN_COMMISSION) ? MIN_COMMISSION : c;
+    }
+
+    float renewalCommission()
+    {
+        return premium * 0.04;
+    }
+};
+
+int main()
+{
+    Agent* ag;
+
+    int choice, id;
+    string name;
+    float premium;
+
+    cout << "INSURANCE AGENT COMMISSION COLLECTOR";
+    cout << "\n-----------------------------------";
+
+    cout << "\nEnter Agent ID : ";
+    cin >> id;
+
+    cin.ignore();
+
+    cout << "Enter Agent Name : ";
+    getline(cin, name);
+
+    cout << "Enter Premium Amount : ";
+    cin >> premium;
+
+    cout << "\nChoose Agent Type";
+    cout << "\n1. Life Agent";
+    cout << "\n2. General Agent";
+    cout << "\n3. Health Agent";
+    cout << "\nEnter Choice : ";
+    cin >> choice;
+
+    switch(choice)
+    {
+        case 1:
+            ag = new LifeAgent(id, name, premium);
+            break;
+
+        case 2:
+            ag = new GeneralAgent(id, name, premium);
+            break;
+
+        case 3:
+            ag = new HealthAgent(id, name, premium);
+            break;
+
+        default:
+            cout << "\nInvalid Choice";
+            return 0;
+    }
+
+    cout << "\n\n===== SHORT REPORT =====";
+    ag->report();
+
+    cout << "\n\n===== DETAILED REPORT =====";
+    ag->report(true);
+
+    cout << fixed << setprecision(2);
+
+    cout << "\n\nFirst Year Commission : Rs."
+         << ag->commission();
+
+    cout << "\nRenewal Commission : Rs."
+         << ag->renewalCommission();
+
+    cout << "\nTotal Earnings : Rs."
+         << ag->commission() + ag->renewalCommission();
+
+    delete ag;
+
+    return 0;
+}
