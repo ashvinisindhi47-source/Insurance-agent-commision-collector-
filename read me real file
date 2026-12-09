@@ -1,0 +1,145 @@
+Insurance Agent Commission Collector System
+Project Title
+
+Insurance Agent Commission Collector System using Inheritance and Virtual Functions in C++
+
+Project Description
+
+The Insurance Agent Commission Collector System is an Object-Oriented Programming (OOP) based C++ application designed to calculate and manage commissions earned by insurance agents. The system demonstrates key OOP concepts such as Inheritance, Polymorphism, Virtual Functions, Function Overloading, and Constant Data Members.
+
+The application allows users to enter agent details, policy information, and premium amounts. Based on the type of insurance agent, the system calculates the first-year commission and renewal commission according to predefined commission rules and generates commission reports.
+
+Objectives
+Calculate commissions for different insurance agents.
+Demonstrate inheritance and virtual functions.
+Implement function overloading for report generation.
+Apply runtime polymorphism through base class pointers.
+Generate commission statements with detailed information.
+Features
+
+Supports three types of agents:
+
+Life Insurance Agent
+General Insurance Agent
+Health Insurance Agent
+
+Calculates:
+
+First-Year Commission
+Renewal Commission
+Total Earnings
+
+Provides:
+
+Short Report
+Detailed Report
+OOP Concepts Implemented
+1. Inheritance
+
+Derived classes inherit common properties from the base Agent class.
+
+class LifeAgent : public Agent
+class GeneralAgent : public Agent
+class HealthAgent : public Agent
+ 
+2. Virtual Functions
+
+The commission calculation method is declared virtual in the base class and overridden in derived classes.
+
+virtual float commission() = 0;
+3. Runtime Polymorphism
+Agent *ag;
+ag = new LifeAgent(...);
+4. Function Overloading
+void report();
+void report(bool detailed);
+ 
+5. Constant Data Member
+static const int MIN_COMMISSION = 500;
+Agent Type	First Year Commission	Renewal Commission
+Life Agent	25% of Premium	5% of Premium
+General Agent	15% of Premium	3% of Premium
+Health Agent	20% of Premium	4% of Premium
+
+Minimum Commission
+500 Rs.
+
+If calculated commission is less than ₹500, the agent receives ₹500.
+
+Class Structure
+                Agent
+                  |
+      -------------------------
+      |           |           |
+ LifeAgent   GeneralAgent  HealthAgent
+Input Requirements
+
+The user enters:
+
+Agent ID
+Agent Name
+Premium Amount
+Agent Type
+Output Generated
+
+The system displays:
+
+Agent Information
+Policy Details
+First-Year Commission
+Renewal Commission
+Total Earnings
+Sample Output
+===== SHORT REPORT =====
+ 
+Agent ID : 101
+Agent Name : Ashvini
+ 
+===== DETAILED REPORT =====
+ 
+Agent ID : 101
+Agent Name : Ashvini
+Policy Type : Life
+Premium : Rs.50000
+ 
+First Year Commission : Rs.12500
+Renewal Commission : Rs.2500
+Total Earnings : Rs.15000
+Software Requirements
+Operating System: Windows/Linux/Mac
+Compiler: GCC / G++ / Turbo C++ / CodeBlocks / Dev C++
+Language: C++
+How to Compile
+Using G++
+g++ insurance.cpp -o insurance
+Run
+./insurance
+
+For Windows:
+
+insurance.exe
+Advantages
+Easy commission calculation.
+Reduces manual errors.
+Demonstrates C++ OOP concepts effectively.
+Simple and user-friendly interface.
+Can be extended for real-world insurance management systems.
+Future Enhancements
+Store agent data in files.
+Add multiple policy management.
+Generate monthly commission reports.
+Include database connectivity.
+Create a graphical user interface (GUI).
+Conclusion
+
+The Insurance Agent Commission Collector System successfully demonstrates the practical implementation of Object-Oriented Programming concepts in C++. The project calculates insurance agent commissions efficiently while utilizing inheritance, virtual functions, polymorphism, function overloading, and constant data members, making it an ideal academic mini-project for OOP and C++ courses.
+
+Developed Using
+
+C++ | Object-Oriented Programming (OOP)
+
+Author: Ashvini 
+Project Type: College Mini Project
+Subject: Object-Oriented Programming using C++
+
+Uses a minimum commission guarantee.
